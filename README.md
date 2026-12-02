@@ -4,22 +4,20 @@
 
 ### Generate chronicles for your entire party with one click
 
-*A Foundry VTT module that streamlines chronicle generation for Pathfinder Society and Starfinder Society GMs*
+_A Foundry VTT module that streamlines chronicle generation for Pathfinder Society and Starfinder Society GMs_
 
-*Written with AI assistance. See below for a statement about the use of AI in this project*
+_Written with AI assistance. See below for a statement about the use of AI in this project_
 
 ![GitHub Release](https://img.shields.io/github/v/release/scooper4711/pfs-chronicle-generator)
-![GitHub Downloads](https://img.shields.io/github/downloads/scooper4711/pfs-chronicle-generator/total)
+![Installs](https://img.shields.io/github/downloads/scooper4711/pfs-chronicle-generator/module.zip)
 ![Foundry v13+](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-informational)
 ![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Fpfs-chronicle-generator&colorB=4aa94a)
-
 
 ![CI](https://img.shields.io/github/actions/workflow/status/scooper4711/pfs-chronicle-generator/ci.yml?label=CI)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=scooper4711_pfs-chronicle-generator&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=scooper4711_pfs-chronicle-generator)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=scooper4711_pfs-chronicle-generator&metric=coverage)](https://sonarcloud.io/summary/new_code?id=scooper4711_pfs-chronicle-generator)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=scooper4711_pfs-chronicle-generator&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=scooper4711_pfs-chronicle-generator)
 ![License](https://img.shields.io/github/license/scooper4711/pfs-chronicle-generator)
-
 
 ---
 
@@ -144,6 +142,7 @@ Open your party sheet and click on the **Society** tab.
 The module includes pre-configured layouts for many scenarios. When you select a scenario from the dropdown, the appropriate chronicle PDF is automatically selected.
 
 If your scenario isn't in the list, you can:
+
 - Browse for a chronicle PDF manually using the file picker
 
 ### 4️⃣ Fill Out the Form
@@ -261,6 +260,7 @@ The form has several sections:
 ### 5️⃣ Generate Chronicles
 
 Click the **Generate Chronicles** button. The module will:
+
 - ✅ Validate all required fields
 - 📄 Generate a PDF chronicle for each party member
 - 📎 Attach the chronicles to each character sheet
@@ -281,15 +281,15 @@ Players can now open their character sheets, go to the **PFS** tab, and click **
 
 The module works with both the native SF2e system and the sf2e-anachronism compatibility module. When running Starfinder, the following differences apply:
 
-| Feature | Pathfinder | Starfinder |
-|---------|-----------|------------|
-| **Currency** | Gold pieces (gp) | Credits |
-| **Treasure** | Treasure bundles → gp by level | Flat Credits Awarded by level |
-| **XP** | 1 (Bounty), 2 (Quest), or 4 (Scenario) | Always 4 (scenarios only) |
-| **Downtime** | Varies by scenario type | Always 8 days |
-| **Earned Income** | Standard PF2e table | Standard SF2e table |
-| **Reputation** | Per-faction tracking | Hidden (not used in SFS) |
-| **Season Filtering** | Shows only PFS seasons | Shows only SFS seasons |
+| Feature              | Pathfinder                             | Starfinder                    |
+| -------------------- | -------------------------------------- | ----------------------------- |
+| **Currency**         | Gold pieces (gp)                       | Credits                       |
+| **Treasure**         | Treasure bundles → gp by level         | Flat Credits Awarded by level |
+| **XP**               | 1 (Bounty), 2 (Quest), or 4 (Scenario) | Always 4 (scenarios only)     |
+| **Downtime**         | Varies by scenario type                | Always 8 days                 |
+| **Earned Income**    | Standard PF2e table                    | Standard SF2e table           |
+| **Reputation**       | Per-faction tracking                   | Hidden (not used in SFS)      |
+| **Season Filtering** | Shows only PFS seasons                 | Shows only SFS seasons        |
 
 No configuration is needed — the module reads `game.system.id` at runtime and adjusts all labels, calculations, and UI elements automatically.
 
@@ -310,6 +310,7 @@ In Starfinder, each character receives a flat Credits Awarded amount based on th
 ### 💰 Earned Income
 
 When players use downtime days to Earn Income:
+
 1. Select the task level (usually character level - 2)
 2. Select the success level (Critical Success, Success, Failure, Critical Failure)
 3. Select proficiency rank (Trained, Expert, Master, Legendary)
@@ -328,19 +329,19 @@ Enter the reputation values for each faction, and the module will format them co
 
 ### Pathfinder Society
 
-| Type | XP | Treasure Bundles | Downtime Days | Reputation |
-|------|:--:|:----------------:|:-------------:|:----------:|
-| **Bounty** | 1 | 2 | 0 | 1 |
-| **Quest** | 2 | 4 | 4 | 2 |
-| **Scenario** | 4 | 8 | 8 | 4 |
+| Type         | XP  | Treasure Bundles | Downtime Days | Reputation |
+| ------------ | :-: | :--------------: | :-----------: | :--------: |
+| **Bounty**   |  1  |        2         |       0       |     1      |
+| **Quest**    |  2  |        4         |       4       |     2      |
+| **Scenario** |  4  |        8         |       8       |     4      |
 
 > The module detects the type from the scenario name: names starting with "B" followed by a number are Bounties, "Q" followed by a number are Quests, and everything else defaults to Scenario.
 
 ### Starfinder Society
 
-| Type | XP | Credits Awarded | Downtime Days |
-|------|:--:|:---------------:|:-------------:|
-| **Scenario** | 4 | By character level | 8 |
+| Type         | XP  |  Credits Awarded   | Downtime Days |
+| ------------ | :-: | :----------------: | :-----------: |
+| **Scenario** |  4  | By character level |       8       |
 
 > Starfinder Society has only scenarios — no bounties or quests. Credits Awarded is a flat amount determined by each character's level (see the [Starfinder Society Guide](https://paizo.com) for the full table).
 
@@ -401,6 +402,7 @@ The form automatically saves as you type, so you won't lose your work if you acc
 ### 🔄 Clear Button
 
 The **Clear** button resets the form but preserves:
+
 - GM PFS Number
 - Scenario Name
 - Event Code
@@ -444,6 +446,7 @@ Make sure you've selected a layout with official module support, or browsed for 
 ### ❌ "Validation failed"
 
 Check that all required fields are filled out:
+
 - GM PFS Number
 - Scenario Name
 - Event Code
