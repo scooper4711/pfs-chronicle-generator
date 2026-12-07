@@ -18,9 +18,10 @@
 
 import {
   getDefaultTreasureBundles,
+  selectTreasureBundles,
   updateTreasureBundlesForXp,
   updateXpForSeason,
-  updateDowntimeDaysDisplay
+  updateDowntimeDaysDisplay,
 } from '../../scripts/handlers/party-chronicle-handlers';
 
 describe('getDefaultTreasureBundles', () => {
@@ -52,7 +53,7 @@ describe('updateTreasureBundlesForXp', () => {
     (global as any).game = {
       system: { id: 'pf2e' },
       modules: { get: () => undefined },
-      settings: { set: jest.fn().mockResolvedValue(undefined) }
+      settings: { set: jest.fn().mockResolvedValue(undefined) },
     };
 
     // Create treasure bundles select with standard options
@@ -131,7 +132,7 @@ describe('updateXpForSeason — treasure bundles cascade', () => {
     (global as any).game = {
       system: { id: 'pf2e' },
       modules: { get: () => undefined },
-      settings: { set: jest.fn().mockResolvedValue(undefined) }
+      settings: { set: jest.fn().mockResolvedValue(undefined) },
     };
 
     // XP earned select
@@ -237,7 +238,7 @@ describe('XP change cascades to downtime days via treasure bundles', () => {
     (global as any).game = {
       system: { id: 'pf2e' },
       modules: { get: () => undefined },
-      settings: { set: jest.fn().mockResolvedValue(undefined) }
+      settings: { set: jest.fn().mockResolvedValue(undefined) },
     };
 
     // Treasure bundles select (needed by updateDowntimeDaysDisplay for Series 1 Quest detection)
@@ -281,6 +282,15 @@ describe('XP change cascades to downtime days via treasure bundles', () => {
 
     const downtimeDisplay = container.querySelector('.downtime-days-value');
     expect(downtimeDisplay?.textContent).toBe('4');
+  });
+
+  it('should set 2 downtime days after treasure is set to 2.5 for Printables Season 1-2 (1 XP)', () => {
+    selectTreasureBundles(2.5, container);
+    updateDowntimeDaysDisplay(1, container);
+
+    const tbSelect = container.querySelector<HTMLSelectElement>('#treasureBundles');
+    expect(tbSelect?.value).toBe('2.5');
+    expect(container.querySelector('.downtime-days-value')?.textContent).toBe('2');
   });
 
   it('should set 8 downtime days after treasure is set to 8 for scenario (4 XP)', () => {

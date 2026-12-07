@@ -292,14 +292,25 @@ export function getDefaultTreasureBundles(xpEarned: number): number {
  * @param container - Container element for the form
  */
 export function updateTreasureBundlesForXp(xpEarned: number, container: HTMLElement): void {
+  selectTreasureBundles(getDefaultTreasureBundles(xpEarned), container);
+}
+
+/**
+ * Selects the given treasure bundles in the dropdown and triggers downstream
+ * display updates (per-character treasure values). Used directly by XP options
+ * that carry their own treasure, such as Printables Season 1-2 (2.5 TB).
+ *
+ * @param treasureBundles - Number of treasure bundles to select
+ * @param container - Container element for the form
+ */
+export function selectTreasureBundles(treasureBundles: number, container: HTMLElement): void {
   const treasureBundlesSelect = container.querySelector<HTMLSelectElement>('#treasureBundles');
   if (!treasureBundlesSelect) return;
 
-  const defaultBundles = getDefaultTreasureBundles(xpEarned);
-  treasureBundlesSelect.value = defaultBundles.toString();
-  debug(`Auto-selected treasure bundles: ${defaultBundles} for XP ${xpEarned}`);
+  treasureBundlesSelect.value = treasureBundles.toString();
+  debug(`Auto-selected treasure bundles: ${treasureBundles}`);
 
-  updateAllTreasureBundleDisplays(defaultBundles, container);
+  updateAllTreasureBundleDisplays(treasureBundles, container);
 }
 
 /**
