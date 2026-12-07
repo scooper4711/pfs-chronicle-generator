@@ -202,7 +202,8 @@
                         <span class="fas fa-question-circle" data-tooltip="Each Scenario awards 4 XP. Each Bounty or Quest (Series 1) typically awards 1 XP, while each Series 2 Quest (#14 and up) typically awards 2 XP."></span>
                     </label>
                     <select id="xpEarned" name="shared.xpEarned">
-                        <option value="1" {{#if (eq shared.xpEarned 1)}}selected{{/if}}>Bounty or Series 1 Quest (1 XP)</option>
+                        <option value="1" {{#if (and (eq shared.xpEarned 1) (not (eq shared.treasureBundles 2.5)))}}selected{{/if}}>Bounty or Series 1 Quest (1 XP)</option>
+                        <option value="1" data-treasure-bundles="2.5" {{#if (and (eq shared.xpEarned 1) (eq shared.treasureBundles 2.5))}}selected{{/if}}>Printables Season 1-2 (1 XP)</option>
                         <option value="2" {{#if (eq shared.xpEarned 2)}}selected{{/if}}>Quest (2 XP)</option>
                         <option value="4" {{#if (or (eq shared.xpEarned 4) (not shared.xpEarned))}}selected{{/if}}>Scenario (4 XP)</option>
                     </select>

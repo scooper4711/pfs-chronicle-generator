@@ -36,6 +36,7 @@ export {
   updateAllEarnedIncomeDisplays,
   updateDowntimeDaysDisplay,
   getDefaultTreasureBundles,
+  selectTreasureBundles,
   updateTreasureBundlesForXp,
   updateXpForSeason,
   updateSlowTrackDisplays,

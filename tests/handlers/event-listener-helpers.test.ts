@@ -54,6 +54,7 @@ jest.mock('../../scripts/handlers/party-chronicle-handlers', () => ({
   updateAllEarnedIncomeDisplays: jest.fn(),
   updateDowntimeDaysDisplay: jest.fn(),
   updateTreasureBundlesForXp: jest.fn(),
+  selectTreasureBundles: jest.fn(),
   updateChroniclePathVisibility: (...args: unknown[]) => mockUpdateChroniclePathVisibility(...args),
 }));
 
@@ -195,7 +196,7 @@ describe('event-listener-helpers', () => {
       clearButton.click();
 
       // Let all microtasks settle (confirm dialog + async handler)
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
 
       expect(mockClearPartyChronicleData).toHaveBeenCalledTimes(1);
 
@@ -227,11 +228,7 @@ describe('event-listener-helpers', () => {
 
       // Re-render and visibility update
       expect(mockRenderPartyChronicleForm).toHaveBeenCalledTimes(1);
-      expect(mockUpdateChroniclePathVisibility).toHaveBeenCalledWith(
-        '/chronicles/test.pdf',
-        container,
-        'layout1'
-      );
+      expect(mockUpdateChroniclePathVisibility).toHaveBeenCalledWith('/chronicles/test.pdf', container, 'layout1');
     });
 
     it('should use bounty defaults when scenario name starts with Bxx', async () => {
@@ -241,7 +238,7 @@ describe('event-listener-helpers', () => {
       attachClearButtonListener(container, partyActors, {}, mockPartyActor);
       const clearButton = container.querySelector('#clearData') as HTMLButtonElement;
       clearButton.click();
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
 
       const savedData = mockSavePartyChronicleData.mock.calls[0][0];
       expect(savedData.shared.xpEarned).toBe(1);
@@ -257,7 +254,7 @@ describe('event-listener-helpers', () => {
       attachClearButtonListener(container, partyActors, {}, mockPartyActor);
       const clearButton = container.querySelector('#clearData') as HTMLButtonElement;
       clearButton.click();
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
 
       const savedData = mockSavePartyChronicleData.mock.calls[0][0];
       expect(savedData.shared.xpEarned).toBe(2);
@@ -268,13 +265,23 @@ describe('event-listener-helpers', () => {
 
     it('should handle actors without system data gracefully', async () => {
       const actorsNoSystem: PartyActor[] = [
-        { id: 'actor-3', name: 'NoSystem', img: '', type: 'character', render: jest.fn(), getFlag: jest.fn(), setFlag: jest.fn(), unsetFlag: jest.fn(), update: jest.fn() },
+        {
+          id: 'actor-3',
+          name: 'NoSystem',
+          img: '',
+          type: 'character',
+          render: jest.fn(),
+          getFlag: jest.fn(),
+          setFlag: jest.fn(),
+          unsetFlag: jest.fn(),
+          update: jest.fn(),
+        },
       ];
 
       attachClearButtonListener(container, actorsNoSystem, {}, mockPartyActor);
       const clearButton = container.querySelector('#clearData') as HTMLButtonElement;
       clearButton.click();
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
 
       const savedData = mockSavePartyChronicleData.mock.calls[0][0];
       expect(savedData.characters['actor-3'].level).toBe(1);
@@ -287,7 +294,7 @@ describe('event-listener-helpers', () => {
       attachClearButtonListener(container, partyActors, {}, mockPartyActor);
       const clearButton = container.querySelector('#clearData') as HTMLButtonElement;
       clearButton.click();
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
 
       expect(mockClearPartyChronicleData).not.toHaveBeenCalled();
       expect(mockSavePartyChronicleData).not.toHaveBeenCalled();
@@ -362,14 +369,14 @@ describe('event-listener-helpers', () => {
 
       const seasonSelect = container.querySelector('#season') as HTMLSelectElement;
       seasonSelect.dispatchEvent(new Event('change'));
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { handleSeasonChange } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(handleSeasonChange).toHaveBeenCalled();
 
       const layoutSelect = container.querySelector('#layout') as HTMLSelectElement;
       layoutSelect.dispatchEvent(new Event('change'));
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { handleLayoutChange } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(handleLayoutChange).toHaveBeenCalled();
@@ -393,7 +400,7 @@ describe('event-listener-helpers', () => {
 
       const input = container.querySelector('input') as HTMLInputElement;
       input.dispatchEvent(new Event('change'));
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { handleFieldChange } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(handleFieldChange).toHaveBeenCalled();
@@ -443,9 +450,32 @@ describe('event-listener-helpers', () => {
       const xpSelect = container.querySelector('#xpEarned') as HTMLSelectElement;
       xpSelect.dispatchEvent(new Event('change'));
 
-      const { updateDowntimeDaysDisplay, updateTreasureBundlesForXp } = require('../../scripts/handlers/party-chronicle-handlers');
+      const {
+        updateDowntimeDaysDisplay,
+        updateTreasureBundlesForXp,
+      } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(updateTreasureBundlesForXp).toHaveBeenCalledWith(4, container);
       expect(updateDowntimeDaysDisplay).toHaveBeenCalledWith(4, container);
+    });
+
+    it("selects the option's own treasure bundles when it carries a preset", () => {
+      container.innerHTML = `
+        <select id="xpEarned">
+          <option value="1">Bounty</option>
+          <option value="1" data-treasure-bundles="2.5" selected>Printables Season 1-2</option>
+        </select>
+        <select id="treasureBundles"><option value="2" selected>2</option></select>
+      `;
+
+      attachDowntimeDaysListeners(container);
+
+      const xpSelect = container.querySelector('#xpEarned') as HTMLSelectElement;
+      xpSelect.dispatchEvent(new Event('change'));
+
+      const handlers = require('../../scripts/handlers/party-chronicle-handlers');
+      expect(handlers.selectTreasureBundles).toHaveBeenCalledWith(2.5, container);
+      expect(handlers.updateTreasureBundlesForXp).not.toHaveBeenCalled();
+      expect(handlers.updateDowntimeDaysDisplay).toHaveBeenCalledWith(1, container);
     });
 
     it('attaches change listener to treasure bundles select for downtime days updates', () => {
@@ -512,7 +542,7 @@ describe('event-listener-helpers', () => {
 
       const saveButton = container.querySelector('#saveData') as HTMLButtonElement;
       saveButton.click();
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { saveFormData } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(saveFormData).toHaveBeenCalledWith(container, partyActors);
@@ -545,7 +575,7 @@ describe('event-listener-helpers', () => {
 
       const button = container.querySelector('#chroniclePathFilePicker') as HTMLButtonElement;
       button.click();
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { handleChroniclePathFilePicker } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(handleChroniclePathFilePicker).toHaveBeenCalled();
@@ -560,9 +590,12 @@ describe('event-listener-helpers', () => {
 
       const button = container.querySelector('#generateChronicles') as HTMLButtonElement;
       button.click();
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
-      const { generateChroniclesFromPartyData, extractFormData } = require('../../scripts/handlers/party-chronicle-handlers');
+      const {
+        generateChroniclesFromPartyData,
+        extractFormData,
+      } = require('../../scripts/handlers/party-chronicle-handlers');
       expect(extractFormData).toHaveBeenCalledWith(container, partyActors);
       expect(generateChroniclesFromPartyData).toHaveBeenCalled();
     });
@@ -579,7 +612,7 @@ describe('event-listener-helpers', () => {
 
       const button = container.querySelector('#copySessionReport') as HTMLButtonElement;
       button.click();
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       const { handleCopySessionReport } = require('../../scripts/handlers/session-report-handler');
       expect(handleCopySessionReport).toHaveBeenCalledWith(container, partyActors, 'layout1', expect.any(MouseEvent));
@@ -632,7 +665,7 @@ describe('event-listener-helpers', () => {
 
       const clearButton = container.querySelector('#clearGmCharacter') as HTMLButtonElement;
       clearButton.click();
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
 
       expect(mockHandleGmCharacterClear).toHaveBeenCalledWith(container, partyActors, partySheet);
     });
