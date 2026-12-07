@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-12-08
+
+### Added
+
+- Add Printables Season 1-2 option to XP Earned
+- Add named layouts for Adventure Packs 1-1 to 2-4
+- Add Creep Season Adventure Pack chronicles 3-1 to 3-4
+- Add PFS 6-99, PFS 7-22 and SFS 2-09
+
+### Fixed
+
+- Fill in the Notes section on SFS chronicles
+
+### Changed
+
+- Count module.zip downloads in the README badge
+- bump the dev-minor-patch group across 1 directory with 11 updates
+- bump the dev-minor-patch group with 4 updates
+- bump the dev-minor-patch group with 5 updates
+- bump the security group across 1 directory with 2 updates
+
+[1.12.0]: https://github.com/scooper4711/pfs-chronicle-generator/releases/tag/v1.12.0
+
 ## [1.11.0] - 2026-11-09
 
 ### Added
